@@ -599,11 +599,14 @@ function drawCableAndHarpoon(ctx: CanvasRenderingContext2D, engine: WhalingEngin
 }
 
 function drawRustySteelBow(ctx: CanvasRenderingContext2D, engine: WhalingEngine) {
-  const heaveY = Math.round(engine.bowHeave * 4.5);
-  const rollX = Math.round(engine.bowRoll * 5);
+  const heaveY = Math.round(engine.bowHeave * 6.5);
+  const rollX = Math.round(engine.bowRoll * 7.5);
+  const rollTilt = engine.bowRoll * 0.022;
 
   ctx.save();
-  ctx.translate(rollX, heaveY);
+  ctx.translate(320 + rollX, 360 + heaveY);
+  ctx.rotate(rollTilt);
+  ctx.translate(-320, -360);
 
   // Bow geometry vertices matching the approved industrial steel whale-catcher bow mockup
   const prowX = 320;

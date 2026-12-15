@@ -270,7 +270,7 @@ export default function App() {
   const handleCanvasMouseLeave = () => {
     const engine = engineRef.current;
     if (!engine) return;
-    engine.setAim(engine.aimX, engine.aimY, false);
+    engine.setAim(engine.rawAimX, engine.rawAimY, false);
     engine.setReeling(false);
   };
 

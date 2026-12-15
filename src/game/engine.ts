@@ -84,6 +84,10 @@ export class WhalingEngine {
   public seaRedness = 0; // 0 = blue sea, 1 = deep crimson sea
 
   // Controls & cannon state
+  public rawAimX = 320;
+  public rawAimY = 196;
+  public bowSwayX = 0;
+  public bowSwayY = 0;
   public aimX = 320;
   public aimY = 196;
   public pointerInside = false;
@@ -186,8 +190,10 @@ export class WhalingEngine {
 
   public setAim(canvasX: number, canvasY: number, inside: boolean) {
     this.pointerInside = inside;
-    this.aimX = Math.max(18, Math.min(CANVAS_WIDTH - 18, canvasX));
-    this.aimY = Math.max(HORIZON_Y - 12, Math.min(278, canvasY));
+    this.rawAimX = Math.max(18, Math.min(CANVAS_WIDTH - 18, canvasX));
+    this.rawAimY = Math.max(HORIZON_Y - 12, Math.min(278, canvasY));
+    this.aimX = Math.max(14, Math.min(CANVAS_WIDTH - 14, this.rawAimX + this.bowSwayX));
+    this.aimY = Math.max(HORIZON_Y - 14, Math.min(280, this.rawAimY + this.bowSwayY));
   }
 
   public setReeling(reeling: boolean) {
@@ -251,8 +257,8 @@ export class WhalingEngine {
   }
 
   public getCannonMuzzlePosition(): { x: number; y: number } {
-    const heaveY = this.bowHeave * 4.5;
-    const baseX = CANNON_PIVOT_X + this.bowRoll * 5;
+    const heaveY = this.bowHeave * 6.5;
+    const baseX = CANNON_PIVOT_X + this.bowRoll * 7.5;
     const baseY = CANNON_PIVOT_Y + heaveY;
     const barrelLen = 46 - this.harpoon.recoil * 11;
     const dx = this.cannonYaw * barrelLen * 0.88;
@@ -279,12 +285,24 @@ export class WhalingEngine {
     if (this.gameState !== 'PAUSED') {
       this.waveTime += dt * (1.2 + preset.swellAmp * 0.35);
       this.cloudOffset = (this.cloudOffset + dt * (5 + this.windKnots * 0.45) + CANVAS_WIDTH) % CANVAS_WIDTH;
-      this.bowHeave = Math.sin(this.waveTime * 1.45) * preset.swellAmp;
-      this.bowRoll = Math.sin(this.waveTime * 0.92 + 1.1) * preset.swellAmp;
+      this.bowHeave =
+        (Math.sin(this.waveTime * 1.45) * 0.78 +
+          Math.sin(this.waveTime * 2.35 + 0.7) * 0.22) *
+        preset.swellAmp;
+      this.bowRoll =
+        (Math.sin(this.waveTime * 0.92 + 1.1) * 0.76 +
+          Math.cos(this.waveTime * 1.85 - 0.4) * 0.24) *
+        preset.swellAmp;
       this.headingDeg = (352 + Math.sin(this.waveTime * 0.28) * 14 + 360) % 360;
+
+      // Project the ship's bow pitch and roll directly onto the harpoon crosshair sight
+      this.bowSwayX = this.bowRoll * 30;
+      this.bowSwayY = this.bowHeave * 24;
+      this.aimX = Math.max(14, Math.min(CANVAS_WIDTH - 14, this.rawAimX + this.bowSwayX));
+      this.aimY = Math.max(HORIZON_Y - 14, Math.min(280, this.rawAimY + this.bowSwayY));
     }
 
-    // Smooth cannon tracking toward mouse aim
+    // Smooth cannon tracking toward swaying sight aim
     const targetYaw = Math.max(-1, Math.min(1, (this.aimX - CANNON_PIVOT_X) / 245));
     const targetPitch = Math.max(-1, Math.min(1, (this.aimY - 195) / 85));
     this.cannonYaw += (targetYaw - this.cannonYaw) * Math.min(1, dt * 15);
