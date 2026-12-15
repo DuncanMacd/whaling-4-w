@@ -1,0 +1,6 @@
+{
+  "name": "Whaling for Windows",
+  "description": "A nostalgic 1990s Windows PC browser game played from the rusty steel bow of a whale-catcher vessel with scarcity economics, activist RIB interceptors, and a dynamic pixel ocean.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
