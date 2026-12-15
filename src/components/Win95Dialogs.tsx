@@ -11,6 +11,7 @@ import {
   SPECIES_MAP,
 } from '../game/species';
 import { retroAudio } from '../game/sound';
+import harpoonIconUrl from '../assets/images/whaling_harpoon_icon_1797372007085.jpg';
 
 interface Win95DialogShellProps {
   title: string;
@@ -64,7 +65,7 @@ export const TitleDialog: React.FC<TitleDialogProps> = ({
   <Win95DialogShell title="Whaling for Windows — New Voyage" widthClass="w-[480px]">
     <div className="flex items-start gap-3 mb-3">
       <img
-        src="/src/assets/images/whaling_harpoon_icon_1797372007085.jpg"
+        src={harpoonIconUrl}
         alt="Whaling for Windows harpoon gun icon"
         referrerPolicy="no-referrer"
         className="win95-sunken w-14 h-14 shrink-0 object-cover pixel-canvas"
@@ -388,7 +389,7 @@ export const AboutDialog: React.FC<{ onClose: () => void }> = ({ onClose }) => (
   <Win95DialogShell title="About Whaling for Windows" onClose={onClose} widthClass="w-[410px]">
     <div className="flex items-start gap-3 mb-3">
       <img
-        src="/src/assets/images/whaling_harpoon_icon_1797372007085.jpg"
+        src={harpoonIconUrl}
         alt="Whaling for Windows harpoon gun icon"
         referrerPolicy="no-referrer"
         className="win95-sunken w-14 h-14 shrink-0 object-cover pixel-canvas"

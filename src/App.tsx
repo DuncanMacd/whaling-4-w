@@ -30,6 +30,7 @@ import {
   MarketDialog,
   TitleDialog,
 } from './components/Win95Dialogs';
+import harpoonIconUrl from './assets/images/whaling_harpoon_icon_1797372007085.jpg';
 
 export default function App() {
   const [settings, setSettings] = useState<UserSettings>(() => {
@@ -296,7 +297,7 @@ export default function App() {
           className="flex flex-col items-center gap-1 w-20 p-1 text-white hover:bg-[#000080]/60 cursor-pointer"
         >
           <img
-            src="/src/assets/images/whaling_harpoon_icon_1797372007085.jpg"
+            src={harpoonIconUrl}
             alt="Whaling for Windows icon"
             referrerPolicy="no-referrer"
             className="win95-raised w-9 h-9 object-cover pixel-canvas"
@@ -354,7 +355,7 @@ export default function App() {
           <header className="win95-titlebar px-1.5 py-1 flex items-center justify-between gap-2 select-none">
             <div className="flex items-center gap-2 min-w-0">
               <img
-                src="/src/assets/images/whaling_harpoon_icon_1797372007085.jpg"
+                src={harpoonIconUrl}
                 alt=""
                 aria-hidden="true"
                 referrerPolicy="no-referrer"
@@ -548,7 +549,7 @@ export default function App() {
         /* Classic Windows 95 Minimized Taskbar Restoration Card */
         <div className="win95-window p-3 flex items-center gap-3 z-20">
           <img
-            src="/src/assets/images/whaling_harpoon_icon_1797372007085.jpg"
+            src={harpoonIconUrl}
             alt="Whaling for Windows icon"
             referrerPolicy="no-referrer"
             className="w-6 h-6 object-cover pixel-canvas border border-[#808080]"
